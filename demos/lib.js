@@ -1,0 +1,6 @@
+window.D=(function(){var lang=localStorage.getItem("vzd_lang")||"ar",dict={};
+function t(k){var d=dict[lang]||{};return d[k]!=null?d[k]:((dict.ar||{})[k]||k)}
+function apply(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t(e.dataset.i)});document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.dataset.ph)});var b=document.getElementById("langBtn");if(b)b.textContent=lang==="ar"?"EN":"عربي";if(D.onlang)D.onlang(lang)}
+function toast(m){var e=document.querySelector(".toast");if(!e){e=document.createElement("div");e.className="toast";document.body.appendChild(e)}e.textContent=m;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},2600)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var D={t:t,toast:toast,esc:esc,get lang(){return lang},init:function(d){dict=d;var b=document.getElementById("langBtn");if(b)b.onclick=function(){lang=lang==="ar"?"en":"ar";localStorage.setItem("vzd_lang",lang);apply()};apply()},apply:apply,L:function(a,e){return lang==="ar"?a:e}};return D})();
