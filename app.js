@@ -137,6 +137,7 @@ async function viewItem(slug){
   var free=!Number(p.price), mine=S.user&&S.user.id===p.author_id;
   if(p.status==="approved"){
     if(free&&p.file_path)h+='<button class="btn lg" data-dl="'+esc(p.file_path)+'">'+t("download")+'</button>';
+    else if(p.buy_url){h+='<a class="btn lg" target="_blank" rel="noopener" href="'+esc(p.buy_url)+'">'+L("اشترِ الآن","Buy now")+' ↗</a>'}
     else{h+='<button class="btn lg" data-order>'+t("req")+'</button>';if(isVz)h+='<a class="btn o lg" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/'+C.wa+'?text='+encodeURIComponent(waText)+'">'+t("wa")+'</a>'}
   }
   if(mine&&p.file_path)h+='<button class="btn g lg" style="margin-top:8px" data-dl="'+esc(p.file_path)+'">'+t("download")+'</button>';
