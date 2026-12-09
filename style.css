@@ -47,6 +47,7 @@ img{max-width:100%;display:block}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .cat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;color:var(--ink);display:flex;gap:12px;align-items:center}
 .cat:hover{border-color:var(--teal);text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.cat i svg{width:22px;height:22px;display:block}
 .cat i{font-style:normal;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--sand);font-size:20px}
 .cat b{display:block}.cat span{color:var(--ink2);font-size:13px}
 /* item card: 590x300 thumb, title, by author in cat, price, rating/sales, cart + preview */
