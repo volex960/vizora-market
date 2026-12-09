@@ -149,8 +149,8 @@ function header(active){
   return '<header class="top"><div class="wrap top-in"><a class="brand" href="#/"><span class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l8 13 8-13"/></svg></span>VIZORA <small>Market</small></a>'+
   '<form class="top-search" data-form="search"><input name="q" placeholder="'+esc(t("search"))+'"><button aria-label="search">⌕</button></form><nav class="top-nav">'+nav+'</nav></div></header><div class="sub"><div class="wrap sub-in">'+sub+'</div></div>';
 }
-function footer(){return '<footer class="foot"><div class="wrap"><div><b style="color:#fff">VIZORA Creative Media</b><br>'+L("سوق سكربتات وقوالب ومواقع جاهزة. كل منتج بيتراجع قبل ما يظهر.","A marketplace for scripts, themes and ready-made websites. Every item is reviewed before it goes live.")+'</div><div><a href="https://vizora.surge.sh/">'+L("موقع VIZORA","VIZORA site")+'</a> · <a href="https://volex960.github.io/vizora-templates/">'+L("متجر القوالب","Templates store")+'</a> · <a href="https://t.me/VizoraMarketingBot" target="_blank" rel="noopener">'+L("تليجرام","Telegram")+'</a> · <a href="https://github.com/volex960">GitHub</a> · <span>Creative Fabrica: 81</span></div></div></footer>'}
-function render(active,html){$app.innerHTML=header(active)+html+footer();window.scrollTo(0,0)}
+function footer(){return '<footer class="foot"><div class="wrap"><div><b style="color:#fff">VIZORA Creative Media</b><br>'+L("سوق سكربتات وقوالب ومواقع جاهزة. كل منتج بيتراجع قبل ما يظهر.","A marketplace for scripts, themes and ready-made websites. Every item is reviewed before it goes live.")+'</div><div><a href="https://vizora.surge.sh/">'+L("موقع VIZORA","VIZORA site")+'</a> · <a href="https://volex960.github.io/vizora-templates/">'+L("متجر القوالب","Templates store")+'</a> · <a href="https://t.me/VizoraMarketingBot" target="_blank" rel="noopener">'+L("تليجرام","Telegram")+'</a> · <a href="https://github.com/volex960">GitHub</a> · <span>Creative Fabrica: 81</span></div><div class="foot-links"><a href="#/about">من نحن</a><a href="#/contact">اتصل بنا</a><a href="#/faq">الأسئلة الشائعة</a><a href="#/privacy">سياسة الخصوصية</a><a href="#/terms">الشروط والأحكام</a></div></div></footer>'}
+function render(active,html){$app.innerHTML=header(active)+html+footer();window.scrollTo(0,0);if(window.vzSplashDone)window.vzSplashDone()}
 
 /* ---------- cards ---------- */
 function card(p){
@@ -375,6 +375,53 @@ async function viewAdmin(h){
 }
 
 /* ---------- router + global events ---------- */
+
+/* ---------- صفحات المحتوى ---------- */
+function docPage(title,html){render("",'<div class="page-h"><div class="wrap"><div class="crumbs"><a href="#/">'+t("home")+'</a> › '+esc(title)+'</div><h1>'+esc(title)+'</h1></div></div><div class="wrap sec"><div class="page-doc">'+html+'</div></div>');setTitle(title)}
+function viewAbout(){docPage(L("من نحن","About us"),
+ '<p>VIZORA Creative Media شركة مصرية مقرها كفر الزيات، محافظة الغربية. بنعمل مواقع وقوالب جاهزة وسكربتات وبوتات واتساب وفيديو بالذكاء الاصطناعي للأفراد والمشاريع الصغيرة.</p>'+
+ '<h2>اللي بنعمله</h2><ul><li>مواقع كاملة ولاندنج بيدج جاهزة للتسليم السريع</li><li>قوالب بلوجر وقوالب HTML وسكربتات PHP ولارافيل</li><li>قوالب أتمتة n8n وبوتات واتساب</li><li>فيديو ومحتوى بالذكاء الاصطناعي</li></ul>'+
+ '<h2>طريقة شغلنا</h2><p>كل منتج بيتراجع قبل ما يظهر في المتجر، وبنكتب لك اللي هتستلمه بالتفصيل قبل الدفع. بنلتزم بموعد التسليم المتفق عليه، ولو التأخير من عندنا بنرجّع فلوسك.</p>'+
+ '<p>لو عندك سؤال: <a href="#/contact">اتصل بنا</a> أو شوف <a href="#/faq">الأسئلة الشائعة</a>.</p>')}
+function viewContact(){docPage(L("اتصل بنا","Contact us"),
+ '<p>ابعت لنا على الإيميل أو تليجرام، والرد عادة خلال ساعات في مواعيد العمل: السبت – الخميس، من ١٠ صباحًا لـ ٨ مساءً بتوقيت القاهرة.</p>'+
+ '<div class="panel" style="margin:14px 0"><div><b>الإيميل:</b> <a href="mailto:volex131@gmail.com">volex131@gmail.com</a></div><div style="margin-top:6px"><b>تليجرام:</b> <a target="_blank" rel="noopener" href="https://t.me/VizoraMarketingBot">@VizoraMarketingBot</a></div></div>'+
+ '<h2>فورم سريع</h2><p>اكتب بياناتك وهنفتح لك الإيميل جاهز للإرسال.</p>'+
+ '<form id="cform" class="panel"><div class="two"><div class="field"><label>الاسم</label><input class="in" name="n" required></div><div class="field"><label>الإيميل</label><input class="in" name="e" type="email" required></div></div><div class="field"><label>رسالتك</label><textarea class="in" name="m" rows="5" required></textarea></div><button class="btn" type="submit">افتح الإيميل وأرسل</button></form>');
+ setTimeout(function(){var f=document.getElementById("cform");if(f)f.onsubmit=function(ev){ev.preventDefault();var b="الاسم: "+f.n.value+"%0D%0Aالإيميل: "+f.e.value+"%0D%0A%0D%0A"+encodeURIComponent(f.m.value);location.href="mailto:volex131@gmail.com?subject="+encodeURIComponent("رسالة من المتجر")+"&body="+encodeURIComponent("الاسم: "+f.n.value+"
+الإيميل: "+f.e.value+"
+
+"+f.m.value)}},0)}
+function viewFaq(){var q=[
+ ["إزاي أستلم المنتج؟","بعد تأكيد الدفع بنبعت لك ملفات المنتج على إيميلك أو لينك تحميل، ومعاها دليل التركيب لو المنتج محتاج تركيب."],
+ ["إيه طرق الدفع المتاحة؟","فودافون كاش أو تحويل بنكي/انستاباي. بنبعت لك تفاصيل الدفع على الإيميل أو تليجرام بعد ما تبعت طلبك."],
+ ["مدة التسليم كام؟","المنتجات الجاهزة زي القوالب والسكربتات بتتسلم في نفس اليوم أو خلال ٢٤ ساعة. الخدمات زي التركيب والتخصيص المدة مكتوبة على كل منتج، ونسخة لارافيل من ٧ لـ ١٢ يوم."],
+ ["فيه تعديلات على المنتج؟","أي تعديل في نطاق الشغل المتفق عليه مجاني خلال ٧ أيام من التسليم."],
+ ["الضمان؟","لو الملف مش شغال أو فيه خطأ من عندنا بنصلحه مجانًا. مفيش ضمان على تعديلات عملها طرف تاني في الملف."],
+ ["الاسترجاع؟","الملفات الرقمية مفيش استرجاع بعد التسليم، إلا لو المنتج مش مطابق للوصف أو مش شغال ومانقدرش نصلحه."],
+ ["الترخيص؟","رخصة استخدام لمشروع واحد أو عميل واحد. إعادة البيع أو التوزيع أو نشر الملفات ممنوع."],
+ ["التخصيص متاح؟","أيوه، على المنتجات المكتوب عليها «على الطلب» أو «خدمة». بنتفق على المخرجات كتابة قبل البدء."],
+ ["فيه دعم بعد الشراء؟","دعم أسبوع على الأقل بعد التسليم على الإيميل أو تليجرام لأي مشكلة في التركيب."],
+ ["بتعملوا شغل مخصوص؟","أيوه. ابعت تفاصيل مشروعك من صفحة اتصل بنا وهنرد عليك بعرض سعر."]];
+ var h=q.map(function(it){return '<details class="faq"><summary>'+esc(it[0])+'</summary><p>'+esc(it[1])+'</p></details>'}).join("");
+ docPage(L("الأسئلة الشائعة","FAQ"),h)}
+function viewPrivacy(){docPage(L("سياسة الخصوصية","Privacy policy"),
+ '<p>السياسة دي بتوضح إيه البيانات اللي بنجمعها وإزاي بنستخدمها.</p>'+
+ '<h2>اللي بنجمعه</h2><ul><li>الاسم والإيميل والرسالة اللي بتبعتهم من صفحة اتصل بنا</li><li>بيانات الطلب: المنتج والطريقة اللي بنتواصل بيها</li><li>بيانات تقنية بسيطة عن المتصفح لتحسين الموقع</li></ul>'+
+ '<h2>بنستخدمها في إيه</h2><ul><li>تنفيذ الطلب والتسليم والدعم</li><li>الرد على استفساراتك</li><li>تحسين المتجر</li></ul>'+
+ '<h2>مشاركة البيانات</h2><p>مفيش بيع أو تأجير لبياناتك، ومفيش مشاركة مع طرف تالت لأغراض تسويقية.</p>'+
+ '<h2>التخزين المحلي</h2><p>بنستخدم تخزين المتصفح لتفضيل اللغة وحالة الجلسة، مش لتتبعك على مواقع تانية.</p>'+
+ '<h2>حقوقك</h2><p>تقدر تطلب نسخة من بياناتك أو حذفها في أي وقت على <a href="mailto:volex131@gmail.com">volex131@gmail.com</a>.</p>'+
+ '<h2>تحديثات</h2><p>لو السياسة اتغيرت بنحدّث الصفحة دي، وآخر تحديث ديسمبر ٢٠٢٦.</p>')}
+function viewTerms(){docPage(L("الشروط والأحكام","Terms")+
+ '',
+ '<h2>الترخيص</h2><p>شراء أي منتج بيديك رخصة استخدام لمشروع واحد أو عميل واحد. إعادة البيع أو التوزيع أو نشر الملفات أو استخدامها في منتج بتتبيعه ممنوع.</p>'+
+ '<h2>الدفع والتسليم</h2><p>الدفع فودافون كاش أو تحويل بنكي/انستاباي بعد تأكيد الطلب. التسليم على الإيميل أو لينك تحميل بعد تأكيد الدفع.</p>'+
+ '<h2>الاسترجاع</h2><p>الملفات الرقمية مفيش استرجاع بعد التسليم، إلا لو المنتج مش مطابق للوصف أو مش شغال ومانقدرش نصلحه.</p>'+
+ '<h2>حدود المسؤولية</h2><p>إحنا مسؤولين عن مطابقة الملف للوصف وسلامته وقت التسليم. مش مسؤولين عن أرباح أو نتائج تشغيل عند العميل، ولا عن تعديلات عملها طرف تاني.</p>'+
+ '<h2>الدعم</h2><p>دعم فني لأسبوع على الأقل بعد التسليم لأي مشكلة في التركيب.</p>'+
+ '<h2>تعديل الشروط</h2><p>بنحدّث الشروط لما يلزم، والنسخة المنشورة على الصفحة دي هي السارية. القانون المصري هو المرجع.</p>')}
+
 async function route(){
   var h=location.hash||"#/";
   try{
@@ -382,6 +429,11 @@ async function route(){
     if(h.indexOf("#/items")===0)return await viewItems(h);
     if(h.indexOf("#/item/")===0)return await viewItem(decodeURIComponent(h.slice(7).split("?")[0]));
     if(h.indexOf("#/services")===0)return viewServices();
+    if(h.indexOf("#/about")===0)return viewAbout();
+    if(h.indexOf("#/contact")===0)return viewContact();
+    if(h.indexOf("#/faq")===0)return viewFaq();
+    if(h.indexOf("#/privacy")===0)return viewPrivacy();
+    if(h.indexOf("#/terms")===0)return viewTerms();
     if(h.indexOf("#/author/")===0)return await viewAuthor(h.slice(9));
     if(h.indexOf("#/login")===0)return viewAuth("login",h);
     if(h.indexOf("#/signup")===0)return viewAuth("signup",h);

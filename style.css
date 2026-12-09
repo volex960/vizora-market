@@ -227,3 +227,22 @@ img,svg{max-width:100%}
   .buy .lic{padding-bottom:8px;margin-bottom:6px}
   .buy ul{font-size:13px;margin-bottom:8px}
 }
+
+/* ---------- شاشة تحميل + صفحات المحتوى ---------- */
+#vz-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0f3d36;color:#fff;transition:opacity .28s ease}
+#vz-splash.out{opacity:0;pointer-events:none}
+#vz-splash .in{text-align:center}
+#vz-splash .lg{width:64px;height:64px;border-radius:16px;background:#0f7b6c;display:grid;place-items:center;margin:0 auto 14px}
+#vz-splash .nm{font-weight:800;font-size:22px;letter-spacing:.5px}
+#vz-splash .sb{font-size:13px;opacity:.75;margin-top:4px}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:10px}
+.foot-links a{color:#cfe3de}
+.foot-links a:hover{color:#fff}
+.page-doc{max-width:820px;margin:0 auto}
+.page-doc h2{font-size:19px;margin:22px 0 8px}
+.page-doc p,.page-doc li{font-size:15px;line-height:1.85;color:var(--ink2)}
+.page-doc ul{padding-inline-start:20px}
+.faq{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;font-size:15px}
+.faq p{margin:10px 0 0;color:var(--ink2);font-size:14.5px;line-height:1.7}
+@media (max-width:600px){.page-doc h2{font-size:17px}.page-doc p,.page-doc li{font-size:14.5px}}

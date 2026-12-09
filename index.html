@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="vz-splash"><div class="in"><div class="lg"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l8 13 8-13"/></svg></div><div class="nm">VIZORA</div><div class="sb">Market</div></div></div>
+<script>(function(){var p=document.getElementById("vz-splash");if(!p)return;var done=false;function hide(){if(done)return;done=true;try{sessionStorage.setItem("vz_splash","1")}catch(e){}p.className="out";setTimeout(function(){if(p&&p.parentNode)p.parentNode.removeChild(p)},320)}try{if(sessionStorage.getItem("vz_splash")){p.parentNode.removeChild(p);return}}catch(e){}window.vzSplashDone=hide;window.addEventListener("load",hide);setTimeout(hide,1500)})();</script>
 <div id="app"></div>
 <div id="toast" role="status"></div>
 <script src="supabase.js"></script>
