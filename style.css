@@ -14,7 +14,8 @@ img{max-width:100%;display:block}
 .mark{width:32px;height:32px;border-radius:8px;background:var(--teal);display:grid;place-items:center}
 .brand small{font-weight:600;opacity:.7;font-size:13px}
 .top-search{flex:1;max-width:460px;display:flex;background:#fff;border-radius:var(--r);overflow:hidden}
-.top-search input{flex:1;border:0;padding:0 12px;height:38px;font:inherit;outline:0;min-width:0}
+.top-search input{flex:1;border:0;padding:0 12px;height:38px;font:inherit;font-size:16px;outline:0;min-width:0}
+.top-search input::placeholder{color:#5d6f6a;font-weight:600;opacity:1}
 .top-search button{border:0;background:var(--teal);color:#fff;width:46px;cursor:pointer;font-size:16px}
 .top-nav{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
 .top-nav a,.top-nav button.lnk{color:#e6efec;padding:8px 10px;border-radius:var(--r);background:none;border:0;font:inherit;cursor:pointer;font-size:14px}
