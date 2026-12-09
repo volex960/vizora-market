@@ -1,7 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
 :root{--bg:#f7f4f0;--surface:#fff;--ink:#1b1917;--ink2:#5b5650;--line:#e7e1da;--teal:#0f7b6c;--teal-d:#0a5a4f;--dark:#0f2b27;--dark2:#153b35;--sand:#f1ebe4;--link:#0a6b8a;--warn:#b45309;--bad:#b3261e;--ok:#15803d;--r:6px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Naskh Arabic",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Roboto,sans-serif}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 img{max-width:100%;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
@@ -140,3 +141,13 @@ tr:last-child td{border:0}
 .note{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:var(--r);padding:10px 14px;font-size:14px;margin-bottom:14px}
 .loading{padding:60px;text-align:center;color:var(--ink2)}
 @media(max-width:900px){.hero-in,.item-g,.layout,.dash{grid-template-columns:1fr}.hero-cards{display:none}.cats{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.top-search{display:none}.buy{position:static}.hero h1{font-size:28px}.two{grid-template-columns:1fr}.top-nav a.hide-m{display:none}.table-w{overflow-x:auto}}
+
+/* ---------- إصلاح العرض الأفقي على الموبايل ---------- */
+.wrap>*{min-width:0}
+img,svg{max-width:100%}
+@media (max-width:900px){
+  .hero-in>*{min-width:0}
+  .hero h1,.hero p,.hero-tags{overflow-wrap:anywhere}
+  .hero-search{width:100%;max-width:100%}
+  .hero-search button{padding:0 16px;white-space:nowrap}
+}
