@@ -19,7 +19,7 @@ var T={
  login:["دخول","Sign in"],signup:["حساب جديد","Sign up"],logout:["خروج","Sign out"],dash:["لوحة الكاتب","Author dashboard"],admin:["الإدارة","Admin"],
  sell:["ارفع شغلك","Start selling"],preview:["معاينة حية","Live Preview"],view:["التفاصيل","Details"],
  free:["مجاني","Free"],new:["جديد","New"],featured:["مميز","Featured"],sales:["مبيعات","sales"],by:["بواسطة","by"],in:["في","in"],
- req:["اطلب الشراء","Request purchase"],wa:["اشتري عن طريق واتساب","Buy via WhatsApp"],download:["تحميل الملف","Download file"],
+ req:["اطلب الشراء","Request purchase"],wa:["اشتري عن طريق الإيميل","Buy via email"],download:["تحميل الملف","Download file"],
  details:["التفاصيل","Item details"],support:["الدعم","Support"],features:["المميزات","Features"],
  latest:["أحدث المنتجات","Newest items"],feat:["اختيارات VIZORA","VIZORA picks"],browse:["تصفح الأقسام","Browse categories"],
  all:["الكل","All"],sort:["الترتيب","Sort"],newest:["الأحدث","Newest"],pasc:["السعر: الأقل","Price: low to high"],pdesc:["السعر: الأعلى","Price: high to low"],
@@ -126,7 +126,7 @@ async function viewItem(slug){
   '<div class="tabs"><button class="on" data-tab="d">'+t("details")+'</button><button data-tab="s">'+t("support")+'</button></div></div></div>'+
   '<div class="wrap item-g"><div>'+notice+'<div class="panel prev"><img src="'+esc(thumbUrl(p))+'" alt="">'+'<div class="row">'+(p.demo_url?'<a class="btn" target="_blank" rel="noopener" href="'+esc(p.demo_url)+'">'+t("preview")+' ↗</a>':'')+(p.repo_url?'<a class="btn g" target="_blank" rel="noopener" href="'+esc(p.repo_url)+'">GitHub</a>':'')+'</div></div>'+
   '<div class="panel desc" id="tab-d"><p style="margin-top:0;font-size:16px">'+esc(pick(p,"summary_ar","summary"))+'</p>'+(feats.length?'<h3>'+t("features")+'</h3><ul>'+feats.map(function(f){return '<li>'+esc(f)+'</li>'}).join("")+'</ul>':'')+(desc?'<h3>'+L("الوصف","Description")+'</h3><div>'+esc(desc).replace(/\n/g,"<br>")+'</div>':'')+'</div>'+
-  '<div class="panel desc" id="tab-s" style="display:none"><p>'+L("للدعم أو أي استفسار عن المنتج راسل الكاتب من خلال VIZORA على واتساب.","For support or questions about this item, message us on WhatsApp.")+'</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+C.wa+'?text='+encodeURIComponent(L("عندي سؤال عن «"+(p.title_ar||p.title)+"»","I have a question about \""+p.title+"\""))+'">WhatsApp</a></div></div>'+
+  '<div class="panel desc" id="tab-s" style="display:none"><p>'+L("للدعم أو أي استفسار عن المنتج راسل الكاتب من خلال VIZORA على واتساب.","For support or questions about this item, email us.")+'</p><a class="btn" target="_blank" rel="noopener" href="mailto:volex131@gmail.com?subject='+encodeURIComponent(L("عندي سؤال عن «"+(p.title_ar||p.title)+"»","I have a question about \""+p.title+"\""))+'">Email</a></div></div>'+
   '<aside><div class="panel buy"><div class="lic"><b>'+L("رخصة عادية","Regular license")+'</b><span class="price">'+esc(money(p))+'</span></div><ul>'+(/gumroad\.com/.test(p.buy_url||"")?'<li>'+L("تحميل فوري PDF بعد الشراء","Instant PDF download after purchase")+'</li><li>'+L("نسخة عربية وإنجليزية","Arabic and English")+'</li><li>'+L("شراء آمن على Gumroad","Secure checkout on Gumroad")+'</li>':'<li>'+L("اتراجع من فريق VIZORA","Reviewed by the VIZORA team")+'</li><li>'+L("ملفات المشروع + دليل تركيب","Project files + install guide")+'</li><li>'+L("ديمو شغال قبل الشراء","Working demo before you buy")+'</li>')+'</ul>'+
   '<div id="buybox"></div>'+
   '<div class="attrs"><div><span>'+L("القسم","Category")+'</span><b>'+esc(catName(p.category))+'</b></div><div><span>'+L("الإصدار","Version")+'</span><b>'+esc(p.version||"1.0")+'</b></div><div><span>'+L("آخر تحديث","Last update")+'</span><b>'+new Date(p.updated_at||p.created_at).toLocaleDateString(lang==="ar"?"ar-EG":"en-GB")+'</b></div></div>'+
@@ -138,7 +138,7 @@ async function viewItem(slug){
   if(p.status==="approved"){
     if(free&&p.file_path)h+='<button class="btn lg" data-dl="'+esc(p.file_path)+'">'+t("download")+'</button>';
     else if(p.buy_url){h+='<a class="btn lg" target="_blank" rel="noopener" href="'+esc(p.buy_url)+'">'+L("اشترِ الآن","Buy now")+' ↗</a>'}
-    else{h+='<button class="btn lg" data-order>'+t("req")+'</button>';if(isVz)h+='<a class="btn o lg" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/'+C.wa+'?text='+encodeURIComponent(waText)+'">'+t("wa")+'</a>'}
+    else{h+='<button class="btn lg" data-order>'+t("req")+'</button>';if(isVz)h+='<a class="btn o lg" style="margin-top:8px" target="_blank" rel="noopener" href="mailto:volex131@gmail.com?subject='+encodeURIComponent(waText)+'">'+t("wa")+'</a>'}
   }
   if(mine&&p.file_path)h+='<button class="btn g lg" style="margin-top:8px" data-dl="'+esc(p.file_path)+'">'+t("download")+'</button>';
   if(mine||isAdmin())h+='<a class="btn g lg" style="margin-top:8px" href="#/dashboard/edit/'+p.id+'">'+L("تعديل","Edit")+'</a>';
