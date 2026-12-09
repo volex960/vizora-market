@@ -11,6 +11,7 @@ var CATS=[
  ["laravel","لارافل","Laravel","⚙️"],
  ["wordpress","ووردبريس","WordPress","📝"],
  ["blogger","قوالب بلوجر","Blogger themes","📰"],
+ ["n8n","قوالب n8n","n8n templates","⚡"],
  ["add-ons","إضافات","Add-ons","🧩"],
  ["other","أخرى","Other","📦"]
 ];
@@ -21,9 +22,53 @@ var CATICONS={
  "laravel":'<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/>',
  "wordpress":'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6.5 15.5V9l2.8 4 2.7-4v6.5M15 15.5V9h2.5"/>',
  "blogger":'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10h10M7 14h6"/>',
+ "n8n":'<path d="M13 3 5 14h5l-1 7 8-11h-5l1-7Z"/>',
  "add-ons":'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 13.5v7M13.5 17h7"/>',
  "other":'<circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>'
 };
+var VZ_AUTHOR="cb75b1f4-4352-4ac8-b3cc-2911720cd591",VZ_MAIL="volex131@gmail.com",VZ_TG="https://t.me/VizoraMarketingBot";
+var D_N8N="قالب أتمتة جاهز تستورده في n8n وتشغّله على طول، مع دليل تركيب عربي خطوة بخطوة. بيشتغل على النسخة المجانية (self-hosted) أو n8n.cloud، ومحتاج تحدد حساباتك إنت جواه زي Google Sheets أو واتساب، والدليل بيشرح كل خطوة.";
+var D_BL="قالب بلوجر أصلي مبني من الصفر: عربي RTL أولًا، زر تحويل الواجهة للإنجليزي، سريع على الموبايل من غير jQuery، بحث وقوائم ومشاركة وتعليقات وصفحة 404 وأساسيات السيو. التسليم ملف XML + دليل تركيب بالعربي.";
+var D_PHP="نظام PHP 8 بيشتغل على SQLite أو MySQL، من غير Composer ولا Node، وعلى استضافة مشتركة عادية. السعر بيتحدد على قد التخصيص اللي محتاجه، فبنبعت عرض سعر مكتوب قبل أي شغل.";
+var F_N8N=["ملف استيراد جاهز لـn8n","دليل تركيب بالعربي خطوة بخطوة","يشتغل على النسخة المجانية أو n8n.cloud","مفيش اشتراك شهري"];
+var F_BL=["عربي RTL + زر تبديل للإنجليزي","مراجَع على الموبايل (390px)","من غير jQuery ولا سكربتات تقيلة","بحث وقوائم ومشاركة وتعليقات و404","أساسيات السيو والوصف","ترخيص استخدام على مواقعك ومواقع عملائك"];
+var F_PHP=["PHP 8 بدون مكتبات خارجية","SQLite أو MySQL","لوحة إدارة عربي RTL","دليل تركيب عربي"];
+var N8N=["رد تلقائي على رسائل العملاء على واتساب","متابعة الأوردرات اليومية على واتساب","تقرير المبيعات اليومي على واتساب","تنبيه نقص المخزون على واتساب","نشر محتوى تلقائي: AI ← ووردبريس ← بينترست","أفكار وسكربتات فيديو أسبوعية بالذكاء الاصطناعي","جدولة نشر فيسبوك وإنستجرام من جوجل شيت","كابشن وهاشتاجات تلقائي لكل فيديو","رد تلقائي على تعليقات فيسبوك","أوصاف منتجات المتجر بالذكاء الاصطناعي","تنبيه أوردر جديد على تليجرام","تقرير أسبوعي بالذكاء الاصطناعي للمبيعات","متابعة العملاء المحتملين بعد ٣ أيام","تذكير الفواتير المتأخرة","مقال SEO من كلمة مفتاحية ← مسودة ووردبريس","٣٠ منشور سوشيال شهريًا (تقويم محتوى)","مراقبة أسعار المنافسين","تلخيص يومي للمحادثات والاجتماعات","تصنيف رسائل العملاء إلى تذاكر دعم","رد مسودة على إيميلات الاستفسار","نسخة احتياطية أسبوعية من جوجل درايف"];
+function vzWrap(s,n){var w=String(s).split(" "),o=[],c="";w.forEach(function(x){if((c+" "+x).trim().length>n){o.push(c.trim());c=x}else{c+=" "+x}});if(c.trim())o.push(c.trim());return o.slice(0,3)}
+function vzThumb(num,title){var t="";vzWrap(title,26).forEach(function(l,i){t+='<text x="28" y="'+(112+i*26)+'" font-family="Tahoma,Arial,sans-serif" font-size="19" fill="#e8f5f1" direction="rtl">'+l.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text>'});
+var s='<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f3d36"/><stop offset="1" stop-color="#0f7b6c"/></linearGradient></defs><rect width="400" height="240" fill="url(#g)"/><circle cx="345" cy="46" r="46" fill="#fff" opacity="0.08"/><text x="28" y="48" font-family="Tahoma,Arial,sans-serif" font-size="15" fill="#9fd8cb" direction="rtl">قالب أتمتة جاهز</text><text x="372" y="60" text-anchor="end" font-family="Tahoma,Arial,sans-serif" font-size="44" font-weight="bold" fill="#fff" opacity="0.28">'+num+'</text><text x="28" y="78" font-family="Tahoma,Arial,sans-serif" font-size="15" fill="#9fd8cb">n8n · AR</text>'+t+'</svg>';
+return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)}
+var STATIC=[];
+function vzItem(o){o._static=true;o.author_id=VZ_AUTHOR;o.author={display_name:"VIZORA"};o.status="approved";STATIC.push(o);return o}
+(function(){
+var k=0;
+N8N.forEach(function(nm,i){var num=(i<9?"0":"")+(i+1);k++;
+vzItem({id:"vz-n8n-"+num,slug:"n8n-"+num,title:"n8n automation template "+num,title_ar:"قالب n8n "+num+" — "+nm,summary_ar:"قالب أتمتة جاهز تستورده في n8n وتشغّله على طول، مع دليل تركيب عربي خطوة بخطوة.",description_ar:D_N8N,category:"n8n",price:250,currency:"EGP",demo_url:"",thumbnail_url:vzThumb(num,nm),features_ar:F_N8N,tags:["n8n","أتمتة"],created_at:"2026-12-09T12:"+(60-i)+":00Z"})});
+vzItem({id:"vz-n8n-pack3",slug:"n8n-pack-3",title:"n8n bundle: 3 templates",title_ar:"باكدج ٣ قوالب n8n من اختيارك",summary_ar:"تختار ٣ قوالب من الـ٢١، وبنركبهم معاك على مكالمة واحدة.",description_ar:"اختار ٣ قوالب من قايمة الـ٢١ قالب، وبنركبهم معاك على مكالمة واحدة. الدفع فودافون كاش بعد تأكيد الطلب، والتسليم على إيميلك أو واتساب.",category:"n8n",price:600,currency:"EGP",demo_url:"",thumbnail_url:vzThumb("3x","باكدج ٣ قوالب من اختيارك"),features_ar:["٣ قوالب تختارهم","تركيب معاك على مكالمة واحدة","دليل عربي لكل قالب","دفع مرة واحدة"],tags:["n8n","باكدج"],created_at:"2026-12-09T13:00:00Z"});
+vzItem({id:"vz-n8n-install",slug:"n8n-full-install",title:"n8n full setup and customization",title_ar:"تركيب كامل وتخصيص لقالب n8n",summary_ar:"تركيب على أرقامك وشيتاتك، وتخصيص الرسايل باسم مشروعك، ومتابعة أسبوع.",description_ar:"بنركب القالب على أرقامك وشيتاتك إنت، ونخصص الرسايل باسم مشروعك، وبنمشي معاك أسبوع متابعة. الدفع فودافون كاش بعد تأكيد الطلب.",category:"n8n",price:1500,currency:"EGP",demo_url:"",thumbnail_url:vzThumb("+","تركيب كامل وتخصيص"),features_ar:["تركيب على حساباتك","تخصيص الرسايل باسم مشروعك","متابعة أسبوع بعد التسليم","دليل عربي مكتوب"],tags:["n8n","تركيب"],created_at:"2026-12-09T13:10:00Z"});
+var B=[["nashra","نشرة","Nashra","مجلة وموقع أخبار ومدونة تحريرية",450,1],["wajha","واجهة","Wajha","معرض أعمال وبورتفوليو للمصممين والمستقلين",450,1],["le3ba","لعبة","Le3ba","موقع ألعاب ومراجعات ألعاب (آركيد)",450,1],["barq","برق","Barq","صفحة هبوط لبيع منتج رقمي",300,0],["pixora","بيكسورا","PIXORA","بوابة ألعاب متصفح",300,0],["sahifa","صحيفة","Sahifa","صحيفة وأخبار يومية",300,0],["shifra","شيفرة","Shifra","مدونة مطورين وشروحات تقنية",300,0],["matbakh","مطبخ","Matbakh","وصفات ومدونة أكل",300,0],["rehla","رحلة","Rehla","سفر ووجهات وقصص صور",300,0],["khazana","خزانة","Khazana","موضة وستايل",300,0],["mal3ab","ملعب","Mal3ab","أخبار رياضة ونتائج ومباريات",300,0],["marah","مرح","Marah","موقع أطفال وعائلة وتربية",300,0],["gamer","غيمر","Gamer","مراجعات ألعاب وإي سبورتس",300,0],["yawmiyat","يوميات","Yawmiyat","مفكرة ومذكرات شخصية",300,0],["souq","سوق","Souq","كتالوج منتجات ومتجر وأفلييت",300,0]];
+var base="https://volex960.github.io/vizora-blogger-themes/";
+B.forEach(function(t,i){vzItem({id:"vz-blogger-"+t[0],slug:"blogger-"+t[0],title:"Blogger theme "+t[2],title_ar:"قالب بلوجر "+t[1]+" — "+t[2],summary_ar:t[3]+". ملف XML واحد ترفعه على بلوجر، عربي RTL وزر تبديل للإنجليزي.",description_ar:D_BL,category:"blogger",price:t[4],currency:"EGP",demo_url:t[5]?base+t[0]+"/preview-home.html":base+t[0]+"/desktop-top.png",demo_label:t[5]?"":"لقطة من القالب",thumbnail_url:base+t[0]+(t[5]?"/screenshot-home-desktop.png":"/desktop-top.png"),features_ar:F_BL,tags:["Blogger","RTL"],created_at:"2026-12-09T10:"+(60-i)+":00Z"})});
+[["blogger-pack-3","باكدج ٣ قوالب بلوجر من اختيارك","تختار ٣ قوالب من الـ١٥ بسعر واحد.",800],["blogger-pack-5","باكدج ٥ قوالب بلوجر من اختيارك","تختار ٥ قوالب من الـ١٥ بسعر واحد.",1200],["blogger-all-15","كل قوالب بلوجر الـ١٥","الـ١٥ قالب كلهم بسعر واحد.",3500],["blogger-install","تركيب وتخصيص قالب بلوجر على مدونتك","تركيب القالب على مدونتك: ألوان ولوجو وقوائم.",250]].forEach(function(p,i){
+vzItem({id:"vz-"+p[0],slug:p[0],title:p[0],title_ar:p[1],summary_ar:p[2],description_ar:p[2]+" التسليم ملف XML + دليل عربي، والدفع فودافون كاش بعد تأكيد الطلب.",category:"blogger",price:p[3],currency:"EGP",demo_url:"",thumbnail_url:vzThumb("×","قوالب بلوجر — "+p[1]),features_ar:["ملفات XML + دليل عربي","ترخيص استخدام على مواقعك ومواقع عملائك","دعم في التركيب لو وقفت حاجة"],tags:["Blogger","باكدج"],created_at:"2026-12-09T08:0"+(5-i)+":00Z"})});
+[["php-clinic","عيادة VIZORA — نظام حجز مواعيد للعيادات (PHP)","صفحة حجز للعملاء + لوحة إدارة كاملة، PHP بدون مكتبات خارجية، SQLite أو MySQL.","https://volex960.github.io/vizora-clinic/demo/"],["php-pos","VIZORA POS Lite — كاشير ومخزون (PHP)","كاشير بلمسة، إيصالات للطباعة، مخزون بيتحرك مع كل بيعة، وتقارير يومية.","https://volex960.github.io/vizora-pos-lite/demo/"]].forEach(function(p,i){
+vzItem({id:"vz-"+p[0],slug:p[0],title:p[0],title_ar:p[1],summary_ar:p[2],description_ar:p[2]+" "+D_PHP,category:"php-scripts",price:0,quote:true,currency:"EGP",demo_url:p[3],thumbnail_url:vzThumb("PHP",p[1]),features_ar:F_PHP,tags:["PHP","عرض سعر"],created_at:"2026-12-09T07:0"+i+":00Z"})});
+})();
+var SERVICES=[
+["موقع عربي متعدد الصفحات","موقع ٥–٧ صفحات لشركة أو عيادة أو مدرسة، بلوحة إدارة وبحث وحجز، عربي RTL وسريع على الموبايل.","من $120","تسليم 10 أيام","#/items?cat=ready-websites","شوف أمثلة"],
+["لاندنج بيج عربية RTL","صفحة واحدة سريعة: عرض واضح، أقسام مرتبة، وزر واتساب. ترفعها على أي استضافة أو على دومينك.","من $25","تسليم 48 ساعة","#/items?cat=html-templates","شوف القوالب"],
+["فيديو إعلاني قصير بالذكاء الاصطناعي","فيديو ٢٠–٤٠ ثانية لمنتجك أو خدمتك: سكربت، مشاهد، تعليق صوتي، ومونتاج جاهز للنشر.","من $25","تسليم 3 أيام","mailto:volex131@gmail.com","كلّمني"],
+["لعبة داخل موقعك","لعبة ثلاثية الأبعاد باسم علامتك: مدن ومستويات على فكرة مشروعك، لاعبين ذكاء اصطناعي، نقاط وهدايا.","من $30","تسليم 7 أيام","https://volex960.github.io/blockcraft/","جرّب اللعبة"],
+["دبلجة فيديو إنجليزي لعربي + ترجمة","دبلجة بصوت عربي طبيعي متظبط على الصورة، ونصوص عربية محروقة في الفيديو، جاهز للنشر.","من $15","تسليم يومين","mailto:volex131@gmail.com","اطلب"],
+["تركيب قوالب n8n بالعربي","بنركب القالب على أرقامك وشيتاتك، ونخصص الرسايل باسم مشروعك.","من $10","حسب القالب","#/items?cat=n8n","شوف القوالب"],
+["أتمتة مخصصة ووكلاء AI","وركفلو على مقاس شغلك: قراءة بيانات، ردود تلقائية، تقارير، وربط الأنظمة ببعضها.","عرض سعر","حسب الشغل","mailto:volex131@gmail.com","اطلب عرض سعر"],
+["صور وشخصيات بالذكاء الاصطناعي","صور إعلانية، شخصية ثابتة الملامح، صور مصغرة وخلفيات بنفس أسلوب المشروع.","عرض سعر","حسب الشغل","mailto:volex131@gmail.com","اطلب عرض سعر"],
+["أنظمة PHP ولوحات تحكم","أنظمة حجز، مخزون، فواتير، ولوحات إدارة بالعربي، تشتغل على استضافة عادية.","عرض سعر","حسب الشغل","#/items?cat=php-scripts","شوف السكربتات"]];
+function serviceCard(s){return '<article class="card" style="padding:0"><div class="card-b" style="padding:16px"><h3 style="margin:0 0 6px">'+esc(s[0])+'</h3><p class="meta" style="margin:0 0 10px;line-height:1.7">'+esc(s[1])+'</p><div class="card-f"><div><div class="price">'+esc(s[2])+'</div><div class="meta">'+esc(s[3])+'</div></div><div class="acts"><a class="btn sm" href="'+esc(s[4])+'"'+(/^https?:/.test(s[4])?' target="_blank" rel="noopener"':'')+'>'+esc(s[5])+'</a></div></div></div></article>'}
+function viewServices(){
+render("services",'<div class="page-h"><div class="wrap"><div class="crumbs"><a href="#/">'+t("home")+'</a> › '+L("الخدمات","Services")+'</div><h1>'+L("خدمات VIZORA","VIZORA services")+'</h1><div class="meta">'+L("الأسعار اللي تحت هي نقطة البداية، والسعر النهائي بنأكده كتابة قبل أي شغل.","Prices below are the starting point; the final price is confirmed in writing before any work.")+'</div></div></div><div class="wrap"><div class="grid">'+SERVICES.map(serviceCard).join("")+'</div><div class="panel" style="margin:24px 0;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><h2 style="margin:0 0 6px">'+L("تحب نبدأ؟","Want to start?")+'</h2><div class="sub-t">'+L("ابعت فكرة المشروع والمنصة اللي هيتنشر عليها، وهيرد عليك بالسعر والمدة قبل أي شغل.","Send the idea and where it will be published, and you get the price and timeline before any work.")+'</div></div><div class="acts"><a class="btn lg" href="mailto:'+VZ_MAIL+'">'+VZ_MAIL+'</a><a class="btn o lg" target="_blank" rel="noopener" href="'+VZ_TG+'">'+L("تليجرام","Telegram")+'</a></div></div></div>');
+setTitle(L("الخدمات","Services"))}
+
 function catIcon(id){
  var p=CATICONS[id]||'<circle cx="12" cy="12" r="9"/>';
  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+p+'</svg>';
@@ -46,7 +91,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function toast(m){var e=document.getElementById("toast");e.textContent=m;e.className="show";clearTimeout(toast._t);toast._t=setTimeout(function(){e.className=""},3200)}
 function catName(id){var c=CATS.find(function(x){return x[0]===id});return c?(lang==="ar"?c[1]:c[2]):id}
 function pick(p,a,b){return lang==="ar"?(p[a]||p[b]||""):(p[b]||p[a]||"")}
-function money(p){if(!Number(p.price))return t("free");var cur=p.currency||"USD";var n=Number(p.price).toLocaleString("en");return cur==="EGP"?(lang==="ar"?n+" ج.م":"EGP "+n):cur==="USD"?"$"+n:n+" "+cur}
+function money(p){if(p&&p.quote)return L("عرض سعر","Quote");if(!Number(p.price))return t("free");var cur=p.currency||"USD";var n=Number(p.price).toLocaleString("en");return cur==="EGP"?(lang==="ar"?n+" ج.م":"EGP "+n):cur==="USD"?"$"+n:n+" "+cur}
 function stars(r){var f=Math.round(r);return "★★★★★".slice(0,f)+"☆☆☆☆☆".slice(0,5-f)}
 function thumbUrl(p){var u=p.thumbnail_url||"";if(!u)return "thumbs/placeholder.svg";if(/^https?:|^data:/.test(u))return u;return u}
 function go(h){location.hash=h}
@@ -63,7 +108,7 @@ function isAdmin(){return S.profile&&S.profile.role==="admin"}
 
 /* ---------- chrome ---------- */
 function header(active){
-  var nav='<a href="#/items" class="hide-m">'+t("items")+'</a>';
+  var nav='<a href="#/items" class="hide-m">'+t("items")+'</a><a href="#/services">'+L("الخدمات","Services")+'</a>';
   if(S.user){
     nav+='<a href="#/dashboard">'+t("dash")+'</a>'; if(isAdmin())nav+='<a href="#/admin">'+t("admin")+'</a>';
     nav+='<button class="lnk" data-act="logout">'+t("logout")+'</button>';
@@ -73,7 +118,7 @@ function header(active){
   return '<header class="top"><div class="wrap top-in"><a class="brand" href="#/"><span class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l8 13 8-13"/></svg></span>VIZORA <small>Market</small></a>'+
   '<form class="top-search" data-form="search"><input name="q" placeholder="'+esc(t("search"))+'"><button aria-label="search">⌕</button></form><nav class="top-nav">'+nav+'</nav></div></header><div class="sub"><div class="wrap sub-in">'+sub+'</div></div>';
 }
-function footer(){return '<footer class="foot"><div class="wrap"><div><b style="color:#fff">VIZORA Creative Media</b><br>'+L("سوق سكربتات وقوالب ومواقع جاهزة. كل منتج بيتراجع قبل ما يظهر.","A marketplace for scripts, themes and ready-made websites. Every item is reviewed before it goes live.")+'</div><div><a href="https://vizora.surge.sh/">'+L("موقع VIZORA","VIZORA site")+'</a> · <a href="https://volex960.github.io/vizora-templates/">'+L("متجر القوالب","Templates store")+'</a> · <a href="/vizora-market/1-store.html">'+L("حزم PDF — دفع بفودافون كاش","PDF packs — Vodafone Cash")+'</a> · <a href="https://github.com/volex960">GitHub</a> · <span>Creative Fabrica: 81</span></div></div></footer>'}
+function footer(){return '<footer class="foot"><div class="wrap"><div><b style="color:#fff">VIZORA Creative Media</b><br>'+L("سوق سكربتات وقوالب ومواقع جاهزة. كل منتج بيتراجع قبل ما يظهر.","A marketplace for scripts, themes and ready-made websites. Every item is reviewed before it goes live.")+'</div><div><a href="https://vizora.surge.sh/">'+L("موقع VIZORA","VIZORA site")+'</a> · <a href="https://volex960.github.io/vizora-templates/">'+L("متجر القوالب","Templates store")+'</a> · <a href="/vizora-market/1-store.html">'+L("حزم PDF — دفع بفودافون كاش","PDF packs — Vodafone Cash")+'</a> · <a href="https://t.me/VizoraMarketingBot" target="_blank" rel="noopener">'+L("تليجرام","Telegram")+'</a> · <a href="https://github.com/volex960">GitHub</a> · <span>Creative Fabrica: 81</span></div></div></footer>'}
 function render(active,html){$app.innerHTML=header(active)+html+footer();window.scrollTo(0,0)}
 
 /* ---------- cards ---------- */
@@ -83,7 +128,7 @@ function card(p){
   return '<article class="card"><a class="thumb" href="#/item/'+esc(p.slug||p.id)+'"><img loading="lazy" src="'+esc(thumbUrl(p))+'" alt="'+esc(pick(p,"title_ar","title"))+'">'+(p.featured?'<span class="badge f">'+t("featured")+'</span>':'')+'</a>'+
   '<div class="card-b"><h3><a href="#/item/'+esc(p.slug||p.id)+'">'+esc(pick(p,"title_ar","title"))+'</a></h3><div class="by">'+t("by")+' <a href="#/author/'+esc(p.author_id)+'">'+esc(a)+'</a> '+t("in")+' '+esc(catName(p.category))+'</div>'+
   '<div class="card-f"><div><div class="price">'+esc(money(p))+'</div><div class="meta">'+rate+(p.sales?' · '+p.sales+' '+t("sales"):'')+'</div></div>'+
-  '<div class="acts">'+(p.demo_url?'<a class="btn o sm" target="_blank" rel="noopener" href="'+esc(p.demo_url)+'">'+t("preview")+'</a>':'')+'<a class="btn sm" href="#/item/'+esc(p.slug||p.id)+'">'+t("view")+'</a></div></div></div></article>';
+  '<div class="acts">'+(p.demo_url?'<a class="btn o sm" target="_blank" rel="noopener" href="'+esc(p.demo_url)+'">'+esc(p.demo_label||t("preview"))+'</a>':'')+'<a class="btn sm" href="#/item/'+esc(p.slug||p.id)+'">'+t("view")+'</a></div></div></div></article>';
 }
 async function fetchApproved(opt){
   opt=opt||{};var q=sb.from("products").select(PSEL).eq("status","approved");
@@ -93,13 +138,27 @@ async function fetchApproved(opt){
   if(opt.featured)q=q.eq("featured",true);
   if(opt.sort==="pasc")q=q.order("price",{ascending:true});else if(opt.sort==="pdesc")q=q.order("price",{ascending:false});else q=q.order("created_at",{ascending:false});
   if(opt.limit)q=q.limit(opt.limit);
-  var r=await q;if(r.error)console.error(r.error);return r.data||[];
+  var r=await q;if(r.error)console.error(r.error);
+  var db=r.data||[],st=STATIC.filter(function(p){
+    if(opt.cat&&p.category!==opt.cat)return false;
+    if(opt.q){var s=opt.q.toLowerCase(),hay=((p.title_ar||"")+" "+(p.title||"")+" "+(p.summary_ar||"")+" "+(p.summary||"")).toLowerCase();if(hay.indexOf(s)<0)return false}
+    if(opt.price==="free"&&Number(p.price)!==0)return false;
+    if(opt.price==="paid"&&!Number(p.price))return false;
+    if(opt.featured)return false;
+    return true;
+  });
+  var out=db.concat(st);
+  if(opt.sort==="pasc")out.sort(function(a,b){return Number(a.price)-Number(b.price)});
+  else if(opt.sort==="pdesc")out.sort(function(a,b){return Number(b.price)-Number(a.price)});
+  else out.sort(function(a,b){return new Date(b.created_at||0)-new Date(a.created_at||0)});
+  if(opt.limit)out=out.slice(0,opt.limit);
+  return out;
 }
 
 /* ---------- views ---------- */
 async function viewHome(){
   render("", '<div class="loading">…</div>');
-  var all=await fetchApproved({limit:60}), feat=all.filter(function(p){return p.featured}).slice(0,6), latest=all.slice(0,8);
+  var all=await fetchApproved({limit:200}), feat=all.filter(function(p){return p.featured}).slice(0,6), latest=all.slice(0,8);
   var counts={};all.forEach(function(p){counts[p.category]=(counts[p.category]||0)+1});
   var imgs=(feat.length?feat:all).slice(0,3).map(function(p){return '<img src="'+esc(thumbUrl(p))+'" alt="">'}).join("");
   render("",'<section class="hero"><div class="wrap hero-in"><div><h1>'+L("سكربتات وقوالب ومواقع جاهزة، بديمو شغال.","Scripts, themes and ready-made websites, with a live demo.")+'</h1><p>'+L("اشتري من VIZORA أو من كتاب تانيين، أو ارفع شغلك وبيعه. كل منتج بيتراجع قبل ما يظهر.","Buy from VIZORA or other authors, or upload your own work and sell it. Every item is reviewed before it goes live.")+'</p>'+
@@ -109,6 +168,7 @@ async function viewHome(){
   '<section class="sec"><div class="wrap"><div class="sec-head"><div><h2>'+t("browse")+'</h2></div></div><div class="cats">'+CATS.slice(0,8).map(function(c){return '<a class="cat" href="#/items?cat='+c[0]+'"><i>'+catIcon(c[0])+'</i><div><b>'+(lang==="ar"?c[1]:c[2])+'</b><span>'+(counts[c[0]]||0)+' '+L("منتج","items")+'</span></div></a>'}).join("")+'</div></div></section>'+
   (feat.length?'<section class="sec"><div class="wrap"><div class="sec-head"><h2>'+t("feat")+'</h2><a href="#/items">'+t("items")+' ›</a></div><div class="grid">'+feat.map(card).join("")+'</div></div></section>':'')+
   '<section class="sec"><div class="wrap"><div class="sec-head"><h2>'+t("latest")+'</h2><a href="#/items">'+t("items")+' ›</a></div><div class="grid">'+latest.map(card).join("")+'</div></div></section>'+
+  '<section class="sec"><div class="wrap"><div class="sec-head"><div><h2>'+L("خدماتنا","Our services")+'</h2><div class="sub-t">'+L("اللي بنعمله فعلاً لعلامات ومشاريع، بسعره أو بعرض سعر.","What we actually do for brands and projects, priced or by quote.")+'</div></div><a href="#/services">'+L("كل الخدمات","All services")+' ›</a></div><div class="grid">'+SERVICES.slice(0,4).map(serviceCard).join("")+'</div></div></section>'+
   '<section class="sec"><div class="wrap"><div class="panel" style="display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><h2 style="margin:0 0 4px">'+L("عندك سكربت أو قالب؟","Got a script or a template?")+'</h2><div class="sub-t" style="margin:0">'+L("اعمل حساب، ارفع الملفات والصورة، وفريق VIZORA بيراجع وينشر.","Create an account, upload your files and a preview image, and the VIZORA team reviews and publishes it.")+'</div></div><a class="btn" href="#/'+(S.user?"dashboard/new":"signup")+'">'+t("sell")+'</a></div></div></section>');
   setTitle("");
 }
@@ -129,7 +189,8 @@ async function viewItems(h){
 async function viewItem(slug){
   render("",'<div class="loading">…</div>');
   var isId=/^[0-9a-f-]{36}$/.test(slug);
-  var r=await sb.from("products").select(PSEL).eq(isId?"id":"slug",slug).maybeSingle();var p=r.data;
+  var p=STATIC.filter(function(x){return x.slug===slug||x.id===slug})[0];
+  if(!p){var r=await sb.from("products").select(PSEL).eq(isId?"id":"slug",slug).maybeSingle();p=r.data}
   if(!p){render("",'<div class="wrap"><div class="empty" style="margin:40px 0">'+L("المنتج ده مش موجود أو لسه بيتراجع.","Item not found, or still under review.")+'</div></div>');return}
   var a=p.author&&p.author.display_name||"VIZORA",feats=(lang==="ar"&&p.features_ar&&p.features_ar.length?p.features_ar:p.features)||[];
   var desc=pick(p,"description_ar","description");
@@ -138,7 +199,7 @@ async function viewItem(slug){
   var notice=p.status!=="approved"?'<div class="note">'+L("المنتج ده "+p.status+" ومش ظاهر للناس.","This item is "+p.status+" and not public.")+(p.admin_note?" "+esc(p.admin_note):"")+'</div>':"";
   render("",'<div class="item-h"><div class="wrap"><div class="crumbs"><a href="#/">'+t("home")+'</a> › <a href="#/items">'+t("items")+'</a> › <a href="#/items?cat='+esc(p.category)+'">'+esc(catName(p.category))+'</a></div><h1>'+esc(pick(p,"title_ar","title"))+'</h1><div class="by">'+t("by")+' <a href="#/author/'+esc(p.author_id)+'">'+esc(a)+'</a>'+(p.sales?' · <b>'+p.sales+'</b> '+t("sales"):'')+(p.rating_count?' · <span class="stars">'+stars(p.rating)+'</span> '+Number(p.rating).toFixed(1):'')+'</div>'+
   '<div class="tabs"><button class="on" data-tab="d">'+t("details")+'</button><button data-tab="s">'+t("support")+'</button></div></div></div>'+
-  '<div class="wrap item-g"><div>'+notice+'<div class="panel prev"><img src="'+esc(thumbUrl(p))+'" alt="">'+'<div class="row">'+(p.demo_url?'<a class="btn" target="_blank" rel="noopener" href="'+esc(p.demo_url)+'">'+t("preview")+' ↗</a>':'')+(p.repo_url?'<a class="btn g" target="_blank" rel="noopener" href="'+esc(p.repo_url)+'">GitHub</a>':'')+'</div></div>'+
+  '<div class="wrap item-g"><div>'+notice+'<div class="panel prev"><img src="'+esc(thumbUrl(p))+'" alt="">'+'<div class="row">'+(p.demo_url?'<a class="btn" target="_blank" rel="noopener" href="'+esc(p.demo_url)+'">'+esc(p.demo_label||t("preview"))+' ↗</a>':'')+(p.repo_url?'<a class="btn g" target="_blank" rel="noopener" href="'+esc(p.repo_url)+'">GitHub</a>':'')+'</div></div>'+
   '<div class="panel desc" id="tab-d"><p style="margin-top:0;font-size:16px">'+esc(pick(p,"summary_ar","summary"))+'</p>'+(feats.length?'<h3>'+t("features")+'</h3><ul>'+feats.map(function(f){return '<li>'+esc(f)+'</li>'}).join("")+'</ul>':'')+(desc?'<h3>'+L("الوصف","Description")+'</h3><div>'+esc(desc).replace(/\n/g,"<br>")+'</div>':'')+'</div>'+
   '<div class="panel desc" id="tab-s" style="display:none"><p>'+L("للدعم أو أي استفسار عن المنتج راسل الكاتب من خلال VIZORA على واتساب.","For support or questions about this item, email us.")+'</p><a class="btn" target="_blank" rel="noopener" href="mailto:volex131@gmail.com?subject='+encodeURIComponent(L("عندي سؤال عن «"+(p.title_ar||p.title)+"»","I have a question about \""+p.title+"\""))+'">Email</a></div></div>'+
   '<aside><div class="panel buy"><div class="lic"><b>'+L("رخصة عادية","Regular license")+'</b><span class="price">'+esc(money(p))+'</span></div><ul>'+(/gumroad\.com/.test(p.buy_url||"")?'<li>'+L("تحميل فوري PDF بعد الشراء","Instant PDF download after purchase")+'</li><li>'+L("نسخة عربية وإنجليزية","Arabic and English")+'</li><li>'+L("شراء آمن على Gumroad","Secure checkout on Gumroad")+'</li>':'<li>'+L("اتراجع من فريق VIZORA","Reviewed by the VIZORA team")+'</li><li>'+L("ملفات المشروع + دليل تركيب","Project files + install guide")+'</li><li>'+L("ديمو شغال قبل الشراء","Working demo before you buy")+'</li>')+'</ul>'+
@@ -149,7 +210,9 @@ async function viewItem(slug){
   document.querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function(){document.querySelectorAll("[data-tab]").forEach(function(x){x.className=x===b?"on":""});document.getElementById("tab-d").style.display=b.dataset.tab==="d"?"":"none";document.getElementById("tab-s").style.display=b.dataset.tab==="s"?"":"none"}});
   var bb=document.getElementById("buybox"),h="";
   var free=!Number(p.price), mine=S.user&&S.user.id===p.author_id;
-  if(p.status==="approved"){
+  if(p.status==="approved"&&p._static){
+    h+='<a class="btn lg" target="_blank" rel="noopener" href="mailto:volex131@gmail.com?subject='+encodeURIComponent(waText)+'">'+L("اطلب بالإيميل","Order by email")+'</a>';
+  } else if(p.status==="approved"){
     if(free&&p.file_path)h+='<button class="btn lg" data-dl="'+esc(p.file_path)+'">'+t("download")+'</button>';
     else if(p.buy_url){h+='<a class="btn lg" target="_blank" rel="noopener" href="'+esc(p.buy_url)+'">'+L("اشترِ الآن","Buy now")+' ↗</a>'}
     else{h+='<button class="btn lg" data-order>'+t("req")+'</button>';if(isVz)h+='<a class="btn o lg" style="margin-top:8px" target="_blank" rel="noopener" href="mailto:volex131@gmail.com?subject='+encodeURIComponent(waText)+'">'+t("wa")+'</a>'}
@@ -287,6 +350,7 @@ async function route(){
     if(h==="#/"||h==="#"||h==="")return await viewHome();
     if(h.indexOf("#/items")===0)return await viewItems(h);
     if(h.indexOf("#/item/")===0)return await viewItem(decodeURIComponent(h.slice(7).split("?")[0]));
+    if(h.indexOf("#/services")===0)return viewServices();
     if(h.indexOf("#/author/")===0)return await viewAuthor(h.slice(9));
     if(h.indexOf("#/login")===0)return viewAuth("login",h);
     if(h.indexOf("#/signup")===0)return viewAuth("signup",h);
