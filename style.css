@@ -152,3 +152,11 @@ img,svg{max-width:100%}
   .hero-search{width:100%;max-width:100%}
   .hero-search button{padding:0 16px;white-space:nowrap}
 }
+
+
+/* ---------- المتجر: شريط الأقسام والترتيب على الموبايل ---------- */
+.sub-in a{flex:0 0 auto}
+@media (max-width:900px){
+  .layout .side{order:2}
+  .layout>div{order:1}
+}
