@@ -23,6 +23,6 @@ $("cartBtn").onclick=function(){$("cart").classList.add("on")};$("cx").onclick=f
 $("send").onclick=function(){if(!Object.keys(cart).length)return D.toast(D.t("empty"));var n=$("nm").value.trim(),a=$("ad").value.trim(),pick=$("mode").value==="p";if(!n||(!a&&!pick))return D.toast(D.t("need"));
  var L=Object.keys(cart).map(function(i){return"• "+M[i][ix()]+" × "+cart[i]}).join("\n"),tot=Object.keys(cart).reduce(function(s,i){return s+cart[i]*M[i][3]},0);
  var msg=D.L("طلب جديد\n","New order\n")+L+"\n"+D.t("total")+": "+tot+" "+D.t("cur")+"\n"+n+(pick?" ("+D.t("pick")+")":" - "+a);
- window.open("https://wa.me/447426112003?text="+encodeURIComponent(msg),"_blank")};
+ window.open("mailto:volex131@gmail.com?subject="+encodeURIComponent("طلب")+"&body="+encodeURIComponent(msg),"_blank")};
 D.onlang=draw;D.init(DICT);
 </script></body></html>
