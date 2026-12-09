@@ -140,8 +140,8 @@ async function fetchApproved(opt){
   var db=r.data||[],st=STATIC.filter(function(p){
     if(opt.cat&&p.category!==opt.cat)return false;
     if(opt.q){var s=opt.q.toLowerCase(),hay=((p.title_ar||"")+" "+(p.title||"")+" "+(p.summary_ar||"")+" "+(p.summary||"")).toLowerCase();if(hay.indexOf(s)<0)return false}
-    if(opt.price==="free"&&Number(p.price)!==0)return false;
-    if(opt.price==="paid"&&!Number(p.price))return false;
+    if(opt.price==="free"&&(p.quote||Number(p.price)!==0))return false;
+    if(opt.price==="paid"&&!Number(p.price)&&!p.quote)return false;
     if(opt.featured)return false;
     return true;
   });
