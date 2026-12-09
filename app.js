@@ -12,8 +12,7 @@ var CATS=[
  ["wordpress","ووردبريس","WordPress","📝"],
  ["blogger","قوالب بلوجر","Blogger themes","📰"],
  ["n8n","قوالب n8n","n8n templates","⚡"],
- ["add-ons","إضافات","Add-ons","🧩"],
- ["other","أخرى","Other","📦"]
+ ["add-ons","إضافات","Add-ons","🧩"]
 ];
 var CATICONS={
  "ready-websites":'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/>',
@@ -84,9 +83,9 @@ var PH=[
 ["php-menu","VIZORA Menu — منيو وطلبات للمطاعم (PHP)",800,"منيو بالتصنيفات وصور الأطباق وسلة، والطلب بيوصل للمطعم على واتساب، ولوحة إدارة للأصناف والأسعار.",["منيو بالتصنيفات والأسعار","سلة وطلب يتبعت واتساب","لوحة إدارة للأصناف","عربي RTL وسريع على الموبايل","PHP 8 + SQLite أو MySQL"],""]];
 PH.forEach(function(p,i){vzItem({id:"vz-"+p[0],slug:p[0],title:p[0],title_ar:p[1],summary_ar:p[3],description_ar:p[3]+" المشروع بيشتغل على PHP 8 مع SQLite من غير Composer ولا Node، وعلى استضافة مشتركة عادية. الدفع فودافون كاش بعد تأكيد الطلب.",category:"php-scripts",price:p[2],currency:"EGP",demo_url:"",repo_url:p[5],thumbnail_url:vzThumb2("PHP","PHP",p[1]),features_ar:p[4],tags:["PHP"],created_at:"2026-12-09T20:0"+(9-i)+":00Z"})});
 var EX=[
-["addon-pdf-bundle","باقة PDF: برومبتات الفيديو + ٢٠ سكريبت",279,"الحزمتين مع بعض: ٥٠ برومبت فيديو و٢٠ سكريبت قصير جاهز، ملفات PDF بدليل استخدام.",["٥٠ برومبت فيديو بالعربي","٢٠ سكريبت لقطاعات مختلفة","١٠ هوكات عربية جاهزة","قائمة إنتاج قبل النشر","ملفات PDF + دليل استخدام","بدل ٣٤٨ ج.م"],
-["addon-notion-bundle","باكدج قوالب Notion (٣ قوالب)",349,"الميزانية الشخصية ومتابعة العملاء وإدارة المشاريع، كل قالب ببيانات مثال وصيغ محسوبة وشرح عربي جوه القالب.",["٣ قوالب عربية جاهزة","بيانات مثال وصيغ محسوبة","عروض جاهزة جوه كل قالب","شرح عربي خطوة بخطوة","شغالة على الخطة المجانية","القوالب تبقى ملكك"],
-["addon-notion-projects","قالب Notion: إدارة المشاريع",149,"قالب عربي لمتابعة المشاريع: مراحل ومهام ونسبة إنجاز والمتأخر، بعروض جاهزة وشرح جوه القالب.",["مراحل ومهام ومسؤول","نسبة إنجاز والمتأخر بمعادلات","عرض «متأخر» و«النهاردة»","شرح عربي جوه القالب","شغال على الخطة المجانية"]];
+["addon-pdf-bundle","باقة PDF: برومبتات الفيديو + ٢٠ سكريبت",279,"الحزمتين مع بعض: ٥٠ برومبت فيديو و٢٠ سكريبت قصير جاهز، ملفات PDF بدليل استخدام.",["٥٠ برومبت فيديو بالعربي","٢٠ سكريبت لقطاعات مختلفة","١٠ هوكات عربية جاهزة","قائمة إنتاج قبل النشر","ملفات PDF + دليل استخدام","بدل ٣٤٨ ج.م"]],
+["addon-notion-bundle","باكدج قوالب Notion (٣ قوالب)",349,"الميزانية الشخصية ومتابعة العملاء وإدارة المشاريع، كل قالب ببيانات مثال وصيغ محسوبة وشرح عربي جوه القالب.",["٣ قوالب عربية جاهزة","بيانات مثال وصيغ محسوبة","عروض جاهزة جوه كل قالب","شرح عربي خطوة بخطوة","شغالة على الخطة المجانية","القوالب تبقى ملكك"]],
+["addon-notion-projects","قالب Notion: إدارة المشاريع",149,"قالب عربي لمتابعة المشاريع: مراحل ومهام ونسبة إنجاز والمتأخر، بعروض جاهزة وشرح جوه القالب.",["مراحل ومهام ومسؤول","نسبة إنجاز والمتأخر بمعادلات","عرض «متأخر» و«النهاردة»","شرح عربي جوه القالب","شغال على الخطة المجانية"]]];
 EX.forEach(function(e,i){vzItem({id:"vz-"+e[0],slug:e[0],title:e[0],title_ar:e[1],summary_ar:e[3],description_ar:e[3]+" التسليم على إيميلك أو واتساب بعد تأكيد الدفع، والملفات رقمية مفيش استرجاع بعد التسليم.",category:"add-ons",price:e[2],currency:"EGP",demo_url:"",thumbnail_url:vzThumb2("PDF · Notion","+"+i,e[1]),features_ar:e[4],tags:["رقمي"],created_at:"2026-12-09T19:0"+(9-i)+":00Z"})});
 var LV=[
 ["laravel-inventory","لارافيل: سكربت المخزون (نسخة Laravel)",1400,"نسخة لارافيل من سكربت المخزون اللي عندنا: أصناف وحركة وارد وصادر وتقارير، بمستخدمين وأدوار.",["Laravel 11 + MySQL","نفس شاشات المخزون والتقارير","مستخدمين وأدوار وصلاحيات","تصدير CSV وطباعة","دليل تركيب عربي"],"7"],
@@ -150,7 +149,7 @@ function header(active){
   return '<header class="top"><div class="wrap top-in"><a class="brand" href="#/"><span class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l8 13 8-13"/></svg></span>VIZORA <small>Market</small></a>'+
   '<form class="top-search" data-form="search"><input name="q" placeholder="'+esc(t("search"))+'"><button aria-label="search">⌕</button></form><nav class="top-nav">'+nav+'</nav></div></header><div class="sub"><div class="wrap sub-in">'+sub+'</div></div>';
 }
-function footer(){return '<footer class="foot"><div class="wrap"><div><b style="color:#fff">VIZORA Creative Media</b><br>'+L("سوق سكربتات وقوالب ومواقع جاهزة. كل منتج بيتراجع قبل ما يظهر.","A marketplace for scripts, themes and ready-made websites. Every item is reviewed before it goes live.")+'</div><div><a href="https://vizora.surge.sh/">'+L("موقع VIZORA","VIZORA site")+'</a> · <a href="https://volex960.github.io/vizora-templates/">'+L("متجر القوالب","Templates store")+'</a> · <a href="/vizora-market/1-store.html">'+L("حزم PDF — دفع بفودافون كاش","PDF packs — Vodafone Cash")+'</a> · <a href="https://t.me/VizoraMarketingBot" target="_blank" rel="noopener">'+L("تليجرام","Telegram")+'</a> · <a href="https://github.com/volex960">GitHub</a> · <span>Creative Fabrica: 81</span></div></div></footer>'}
+function footer(){return '<footer class="foot"><div class="wrap"><div><b style="color:#fff">VIZORA Creative Media</b><br>'+L("سوق سكربتات وقوالب ومواقع جاهزة. كل منتج بيتراجع قبل ما يظهر.","A marketplace for scripts, themes and ready-made websites. Every item is reviewed before it goes live.")+'</div><div><a href="https://vizora.surge.sh/">'+L("موقع VIZORA","VIZORA site")+'</a> · <a href="https://volex960.github.io/vizora-templates/">'+L("متجر القوالب","Templates store")+'</a> · <a href="https://t.me/VizoraMarketingBot" target="_blank" rel="noopener">'+L("تليجرام","Telegram")+'</a> · <a href="https://github.com/volex960">GitHub</a> · <span>Creative Fabrica: 81</span></div></div></footer>'}
 function render(active,html){$app.innerHTML=header(active)+html+footer();window.scrollTo(0,0)}
 
 /* ---------- cards ---------- */
