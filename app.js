@@ -14,6 +14,20 @@ var CATS=[
  ["add-ons","إضافات","Add-ons","🧩"],
  ["other","أخرى","Other","📦"]
 ];
+var CATICONS={
+ "ready-websites":'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/>',
+ "html-templates":'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 6.5h.01"/>',
+ "php-scripts":'<path d="m8 8-4 4 4 4M16 8l4 4-4 4"/>',
+ "laravel":'<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/>',
+ "wordpress":'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6.5 15.5V9l2.8 4 2.7-4v6.5M15 15.5V9h2.5"/>',
+ "blogger":'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10h10M7 14h6"/>',
+ "add-ons":'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 13.5v7M13.5 17h7"/>',
+ "other":'<circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>'
+};
+function catIcon(id){
+ var p=CATICONS[id]||'<circle cx="12" cy="12" r="9"/>';
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+p+'</svg>';
+}
 var T={
  home:["الرئيسية","Home"],items:["كل المنتجات","All items"],search:["ابحث عن سكربت أو قالب أو موقع…","Search scripts, themes, websites…"],
  login:["دخول","Sign in"],signup:["حساب جديد","Sign up"],logout:["خروج","Sign out"],dash:["لوحة الكاتب","Author dashboard"],admin:["الإدارة","Admin"],
@@ -92,7 +106,7 @@ async function viewHome(){
   '<form class="hero-search" data-form="search"><input name="q" placeholder="'+esc(t("search"))+'"><button>'+L("بحث","Search")+'</button></form>'+
   '<div class="hero-tags">'+CATS.slice(0,5).map(function(c){return '<a href="#/items?cat='+c[0]+'">'+(lang==="ar"?c[1]:c[2])+'</a>'}).join("")+'</div>'+
   '<div class="stats"><div><b>'+all.length+'</b>'+L("منتج","items")+'</div><div><b>'+Object.keys(counts).length+'</b>'+L("قسم","categories")+'</div><div><b>0</b>'+L("اشتراكات","subscriptions")+'</div></div></div><div class="hero-cards">'+imgs+'</div></div></section>'+
-  '<section class="sec"><div class="wrap"><div class="sec-head"><div><h2>'+t("browse")+'</h2></div></div><div class="cats">'+CATS.slice(0,8).map(function(c){return '<a class="cat" href="#/items?cat='+c[0]+'"><i>'+c[3]+'</i><div><b>'+(lang==="ar"?c[1]:c[2])+'</b><span>'+(counts[c[0]]||0)+' '+L("منتج","items")+'</span></div></a>'}).join("")+'</div></div></section>'+
+  '<section class="sec"><div class="wrap"><div class="sec-head"><div><h2>'+t("browse")+'</h2></div></div><div class="cats">'+CATS.slice(0,8).map(function(c){return '<a class="cat" href="#/items?cat='+c[0]+'"><i>'+catIcon(c[0])+'</i><div><b>'+(lang==="ar"?c[1]:c[2])+'</b><span>'+(counts[c[0]]||0)+' '+L("منتج","items")+'</span></div></a>'}).join("")+'</div></div></section>'+
   (feat.length?'<section class="sec"><div class="wrap"><div class="sec-head"><h2>'+t("feat")+'</h2><a href="#/items">'+t("items")+' ›</a></div><div class="grid">'+feat.map(card).join("")+'</div></div></section>':'')+
   '<section class="sec"><div class="wrap"><div class="sec-head"><h2>'+t("latest")+'</h2><a href="#/items">'+t("items")+' ›</a></div><div class="grid">'+latest.map(card).join("")+'</div></div></section>'+
   '<section class="sec"><div class="wrap"><div class="panel" style="display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><h2 style="margin:0 0 4px">'+L("عندك سكربت أو قالب؟","Got a script or a template?")+'</h2><div class="sub-t" style="margin:0">'+L("اعمل حساب، ارفع الملفات والصورة، وفريق VIZORA بيراجع وينشر.","Create an account, upload your files and a preview image, and the VIZORA team reviews and publishes it.")+'</div></div><a class="btn" href="#/'+(S.user?"dashboard/new":"signup")+'">'+t("sell")+'</a></div></div></section>');
